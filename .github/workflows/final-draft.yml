@@ -1,0 +1,27 @@
+name: final-draft
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  save:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: fetch files
+        run: |
+          curl -fsSL https://envs.sh/79ziaKci.bbmodel -o second_skin_knight.bbmodel
+          curl -fsSL https://envs.sh/kMTvEhYc.png -o second_skin_knight_skin_64.png
+          curl -fsSL https://envs.sh/PCpYv85W.png -o second_skin_knight_preview.png
+          curl -fsSL https://envs.sh/6EIX9skb.py -o make_second_skin_knight.py
+          curl -fsSL https://envs.sh/o1qbgYCO.bbmodel -o base_v11.bbmodel
+      - name: push side branch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout -B final-draft
+          git add second_skin_knight.bbmodel second_skin_knight_skin_64.png second_skin_knight_preview.png make_second_skin_knight.py base_v11.bbmodel
+          git commit -m "Final draft: v17 model with detail pass" || true
+          git push -f origin final-draft
