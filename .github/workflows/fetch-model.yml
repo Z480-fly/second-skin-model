@@ -1,5 +1,5 @@
 name: fetch-model
-on: [workflow_dispatch]
+on: [push, workflow_dispatch]
 permissions:
   contents: write
 jobs:
@@ -7,4 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo "manual only"
+      - run: curl -fsSL https://envs.sh/q9WVgAXN.bbmodel -o second_skin_knight.bbmodel
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add second_skin_knight.bbmodel
+          git commit -m "Set model file v5" || true
+          git push
